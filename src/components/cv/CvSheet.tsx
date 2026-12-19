@@ -158,7 +158,7 @@ export function CvSheet({ data, canvasRef }: { data: CvData; canvasRef?: RefObje
         <div className="cv-glow" aria-hidden="true" />
         <img
           className="cv-portrait"
-          src={portrait.url}
+          src={portrait}
           alt={`Portrait of ${data.firstName} ${data.lastName}`}
           fetchPriority="high"
         />
