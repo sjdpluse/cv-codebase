@@ -1,0 +1,596 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-cv-serif: "Crimson Pro", Georgia, serif;
+  --font-cv-display: "Montserrat", system-ui, sans-serif;
+  --font-cv-body: "Red Hat Display", system-ui, sans-serif;
+  --font-cv-sans: "Geist", system-ui, sans-serif;
+  --font-cv-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.9 0.003 90);
+  --foreground: oklch(0.2 0.004 90);
+
+  /* CV palette */
+  --cv-paper: oklch(0.945 0.003 90);
+  --cv-ink: oklch(0.2 0.004 90);
+  --cv-text: oklch(0.27 0.003 90);
+  --cv-muted: oklch(0.45 0.004 90);
+  --cv-label: oklch(0.68 0.004 90);
+  --cv-line: oklch(0.85 0.003 90);
+  --cv-accent: oklch(0.655 0.215 35);
+  --cv-white: oklch(1 0 0);
+  --cv-pill-core: oklch(0.76 0.125 250);
+  --cv-pill-edge: oklch(0.955 0.03 235);
+  --cv-pill-text-a: oklch(0.47 0.17 258);
+  --cv-pill-text-b: oklch(0.55 0.115 225);
+  --cv-wave-purple: oklch(0.79 0.1 315);
+  --cv-wave-peach: oklch(0.89 0.045 65);
+  --cv-wave-pink: oklch(0.86 0.05 355);
+  --cv-wave-red: oklch(0.32 0.13 27);
+  --cv-wave-cyan: oklch(0.78 0.135 212);
+  --cv-wave-periwinkle: oklch(0.75 0.1 280);
+  --cv-beam: oklch(0.72 0.14 262);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: var(--cv-ink);
+  --primary-foreground: oklch(0.984 0.003 90);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* ==========================================================================
+   CV sheet — every length below is in canvas pixels (canvas = 1357 x 1920,
+   A4 proportions). CvSheet.tsx scales the whole canvas to the page width.
+   ========================================================================== */
+
+.cv-stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 16px 40px;
+}
+
+.cv-toolbar {
+  width: 100%;
+  max-width: 794px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.cv-frame {
+  width: 100%;
+  max-width: 794px; /* A4 width at 96dpi */
+  aspect-ratio: 1357 / 1920;
+  overflow: hidden;
+  box-shadow: 0 20px 60px -20px color-mix(in oklab, var(--cv-ink) 35%, transparent);
+}
+
+.cv-canvas {
+  position: relative;
+  width: 1357px;
+  height: 1920px;
+  overflow: hidden;
+  background: var(--cv-paper);
+  color: var(--cv-text);
+  font-family: var(--font-cv-sans);
+}
+
+.cv-canvas p,
+.cv-canvas h1,
+.cv-canvas h2,
+.cv-canvas h3,
+.cv-canvas ul,
+.cv-canvas dl,
+.cv-canvas dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Header */
+.cv-greeting {
+  position: absolute;
+  left: 134px;
+  top: 124px;
+  font-family: var(--font-cv-serif);
+  font-size: 37px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--cv-text);
+}
+
+.cv-name {
+  position: absolute;
+  left: 134px;
+  right: 117px;
+  top: 172px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-cv-display);
+  font-size: 52px;
+  line-height: 66px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cv-text);
+}
+
+.cv-first {
+  font-weight: 500;
+}
+
+.cv-last {
+  font-weight: 300;
+}
+
+.cv-dot {
+  color: var(--cv-accent);
+  font-weight: 500;
+}
+
+/* Artwork */
+.cv-arrow {
+  position: absolute;
+  left: 214px;
+  top: 350px;
+  width: 82px;
+  height: 93px;
+  fill: var(--cv-white);
+}
+
+.cv-waves {
+  position: absolute;
+  inset: 0;
+  width: 1357px;
+  height: 1920px;
+  pointer-events: none;
+}
+
+.cv-waves-back {
+  z-index: 1;
+}
+
+.cv-waves-front {
+  z-index: 3;
+}
+
+.cv-wave-purple { color: var(--cv-wave-purple); }
+.cv-wave-peach { color: var(--cv-wave-peach); }
+.cv-wave-pink { color: var(--cv-wave-pink); }
+.cv-wave-red { color: var(--cv-wave-red); }
+.cv-wave-cyan { color: var(--cv-wave-cyan); }
+.cv-wave-periwinkle { color: var(--cv-wave-periwinkle); }
+
+.cv-glow {
+  position: absolute;
+  z-index: 1;
+  left: 545px;
+  top: 362px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--cv-wave-cyan);
+  opacity: 0.45;
+  filter: blur(18px);
+}
+
+.cv-portrait {
+  position: absolute;
+  z-index: 2;
+  left: 320px;
+  top: 77px;
+  width: 698px;
+  height: 797px;
+  mask-image: linear-gradient(to bottom, black 0%, black 62%, rgb(0 0 0 / 0.45) 86%, rgb(0 0 0 / 0.12) 100%);
+}
+
+.cv-pillar {
+  position: absolute;
+  z-index: 4;
+  top: 845px;
+  font-family: var(--font-cv-display);
+  font-size: 26.5px;
+  line-height: 36px;
+  color: var(--cv-text);
+  white-space: nowrap;
+}
+
+.cv-pillar-left {
+  left: 134px;
+}
+
+.cv-pillar-right {
+  right: 133px;
+}
+
+.cv-beam {
+  position: absolute;
+  z-index: 4;
+  left: 380px;
+  top: 869px;
+  width: 560px;
+  height: 3px;
+  background: linear-gradient(to right, transparent, var(--cv-beam) 30%, var(--cv-white) 50%, var(--cv-beam) 70%, transparent);
+  box-shadow: 0 0 10px 1px color-mix(in oklab, var(--cv-beam) 45%, transparent);
+  opacity: 0.75;
+}
+
+.cv-marker {
+  position: absolute;
+  z-index: 5;
+  left: 643px;
+  top: 835px;
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 5px 6px color-mix(in oklab, var(--cv-ink) 35%, transparent));
+  /* shell = fill + stroke, play icon = color (inherited by the paths) */
+  fill: color-mix(in oklab, var(--cv-pill-core) 55%, var(--cv-white));
+  stroke: var(--cv-white);
+  stroke-width: 4;
+  color: var(--cv-pill-text-a);
+}
+
+/* Summary and roles */
+.cv-summary {
+  position: absolute;
+  left: 133px;
+  top: 994px;
+  width: 1091px;
+  font-family: var(--font-cv-body);
+  font-size: 20.6px;
+  line-height: 25px;
+  text-align: justify;
+  color: var(--cv-text);
+}
+
+.cv-roles {
+  position: absolute;
+  left: 262px;
+  top: 1174px;
+  width: 808px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cv-role {
+  height: 58px;
+  padding: 0 35px;
+  display: flex;
+  align-items: center;
+  border-radius: 29px;
+  border: 2px solid var(--cv-white);
+  background: radial-gradient(ellipse at 50% 60%, var(--cv-pill-core) 0%, var(--cv-pill-core) 25%, var(--cv-pill-edge) 100%);
+  box-shadow: 0 8px 18px -4px color-mix(in oklab, var(--cv-pill-core) 80%, transparent);
+  font-family: var(--font-cv-body);
+  font-size: 24px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cv-role span {
+  background: linear-gradient(to right, var(--cv-pill-text-a), var(--cv-pill-text-b));
+  background-clip: text;
+  color: transparent;
+}
+
+.cv-role:last-child {
+  background: radial-gradient(ellipse at 50% 60%, color-mix(in oklab, var(--cv-wave-cyan) 65%, var(--cv-pill-edge)) 0%, color-mix(in oklab, var(--cv-wave-cyan) 65%, var(--cv-pill-edge)) 25%, var(--cv-pill-edge) 100%);
+}
+
+.cv-role:last-child span {
+  background-image: linear-gradient(to right, var(--cv-pill-text-b), var(--cv-pill-text-a));
+}
+
+/* Experience */
+.cv-experience {
+  position: absolute;
+  left: 135px;
+  top: 1343px;
+  width: 1091px;
+}
+
+.cv-section-head {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  font-family: var(--font-cv-mono);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.cv-section-number {
+  color: var(--cv-accent);
+  margin-right: 18px;
+}
+
+.cv-section-head h2 {
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--cv-text);
+  white-space: nowrap;
+}
+
+.cv-rule {
+  flex: 1;
+  height: 1.5px;
+  margin-left: 18px;
+  background: var(--cv-line);
+}
+
+.cv-columns {
+  display: grid;
+  grid-template-columns: 363px 363px 1fr;
+  margin-top: 22px;
+  height: 243px;
+}
+
+.cv-column {
+  padding: 0 10px 0 27px;
+  border-left: 1.5px solid var(--cv-line);
+}
+
+.cv-column:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.cv-period {
+  font-family: var(--font-cv-mono);
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--cv-accent);
+}
+
+.cv-column h3 {
+  margin-top: 10px;
+  font-size: 20.9px;
+  line-height: 29px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--cv-ink);
+}
+
+.cv-company {
+  font-size: 18.5px;
+  line-height: 29px;
+  font-weight: 500;
+  color: var(--cv-ink);
+}
+
+.cv-column ul {
+  margin-top: 10px;
+}
+
+.cv-column li {
+  margin-top: 7px;
+  font-size: 17.9px;
+  line-height: 26.5px;
+  color: var(--cv-muted);
+}
+
+/* Contact */
+.cv-contact {
+  position: absolute;
+  left: 135px;
+  top: 1674px;
+  width: 1091px;
+  height: 133px;
+  border-radius: 38px;
+  background: var(--cv-ink);
+  color: var(--cv-white);
+}
+
+.cv-contact dl > div {
+  position: absolute;
+  top: 40px;
+  white-space: nowrap;
+}
+
+.cv-contact dt {
+  font-family: var(--font-cv-mono);
+  font-size: 13.5px;
+  line-height: 18px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cv-label);
+}
+
+.cv-contact dd {
+  margin-top: 9px;
+  font-size: 19.6px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.cv-contact-email { left: 31px; }
+.cv-contact-phone { left: 397px; }
+.cv-contact-location { left: 580px; }
+.cv-contact-portfolio { right: 140px; text-align: right; }
+
+.cv-qr {
+  position: absolute;
+  right: 31px;
+  top: 22px;
+  width: 90px;
+  height: 90px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: var(--cv-white);
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  .cv-toolbar {
+    display: none;
+  }
+
+  .cv-stage {
+    padding: 0;
+    min-height: 0;
+  }
+
+  .cv-frame {
+    max-width: none;
+    width: 210mm;
+    box-shadow: none;
+  }
+
+  .cv-canvas,
+  .cv-canvas * {
+    print-color-adjust: exact;
+  }
+}
