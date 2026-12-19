@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { QRCodeSVG } from "qrcode.react";
 
-import portrait from "@/assets/sajad-portrait.png.asset.json";
+import portrait from "@/assets/sajad-portrait.png";
 import type { CvData } from "@/data/cv";
 
 /**
