@@ -44,19 +44,19 @@ export const cv: CvData = {
     right: "Business understanding",
   },
   summary:
-    "Project Manager and Software Developer with experience in digital product development, business operations, IT leadership, and technology-driven solutions. Combines technical execution with business understanding to transform ideas into practical digital products and improve operational processes.",
-  roles: ["Project Manager", "Software Developer"],
+    "Graphic Designer and Content Creator with experience producing banners, posters, visual identities, photography and video for a dental clinic, an English academy and a school. Also a software developer who brings technical skill to creative work.",
+  roles: ["Graphic Designer","Content Creator"],
   experience: {
     number: "04",
     heading: "Professional Experience",
     items: [
       {
         period: "2024-2025",
-        title: "General Manager & Developer",
-        company: "Savor Fast Food",
+        title: "Head of IT & Instructor",
+        company: "Future Scholars Academy",
         bullets: [
-          "Managed business operations and daily activities.",
-          "Developed database-based ordering system.",
+          "Handled general design and media: banners, posters, video.",
+          "Led the computer department and taught IT subjects.",
         ],
       },
       {
@@ -64,8 +64,8 @@ export const cv: CvData = {
         title: "Developer & General Designer",
         company: "Bilal Dental Care",
         bullets: [
-          "Created visual identities and digital content.",
-          "Managed photography and videography projects.",
+          "Created visual identities, banners, stickers and posters.",
+          "Photographed and filmed the centre's activities.",
         ],
       },
       {
@@ -73,8 +73,8 @@ export const cv: CvData = {
         title: "Administrative Manager & Developer",
         company: "Muslimy English Academy",
         bullets: [
-          "Coordinated administrative operations and workflows.",
-          "Developed graphic and digital media materials.",
+          "Designed banners, stickers and posters for the academy.",
+          "Covered activities through photography and video.",
         ],
       },
     ],
