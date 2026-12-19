@@ -44,8 +44,8 @@ export const cv: CvData = {
     right: "Business understanding",
   },
   summary:
-    "Project Manager and Software Developer with experience in digital product development, business operations, IT leadership, and technology-driven solutions. Combines technical execution with business understanding to transform ideas into practical digital products and improve operational processes.",
-  roles: ["Project Manager", "Software Developer"],
+    "General Manager and Administrative Manager with experience running day-to-day operations in a restaurant and an English academy, and leading an IT department. Combines organisational discipline with software skills to streamline workflows and build practical digital tools.",
+  roles: ["General Manager","Admin Manager"],
   experience: {
     number: "04",
     heading: "Professional Experience",
@@ -55,17 +55,17 @@ export const cv: CvData = {
         title: "General Manager & Developer",
         company: "Savor Fast Food",
         bullets: [
-          "Managed business operations and daily activities.",
-          "Developed database-based ordering system.",
+          "Led general management and daily restaurant operations.",
+          "Built ordering system; reported 50% rise in net profit.",
         ],
       },
       {
-        period: "2023-2024",
-        title: "Developer & General Designer",
-        company: "Bilal Dental Care",
+        period: "2024-2025",
+        title: "Head of IT & Instructor",
+        company: "Future Scholars Academy",
         bullets: [
-          "Created visual identities and digital content.",
-          "Managed photography and videography projects.",
+          "Led the computer department; taught CIT, Programming, AI.",
+          "Handled design and media: banners, posters, video.",
         ],
       },
       {
@@ -73,8 +73,8 @@ export const cv: CvData = {
         title: "Administrative Manager & Developer",
         company: "Muslimy English Academy",
         bullets: [
-          "Coordinated administrative operations and workflows.",
-          "Developed graphic and digital media materials.",
+          "Organised and oversaw the centre's daily administration.",
+          "Produced banners, posters and media content.",
         ],
       },
     ],
