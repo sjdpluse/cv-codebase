@@ -44,28 +44,28 @@ export const cv: CvData = {
     right: "Business understanding",
   },
   summary:
-    "General Manager and Administrative Manager with experience running day-to-day operations in a restaurant and an English academy, and leading an IT department. Combines organisational discipline with software skills to streamline workflows and build practical digital tools.",
-  roles: ["General Manager","Admin Manager"],
+    "Graphic Designer and Content Creator with experience producing banners, posters, visual identities, photography and video for a dental clinic, an English academy and a school. Also a software developer who brings technical skill to creative work.",
+  roles: ["Graphic Designer","Content Creator"],
   experience: {
     number: "04",
     heading: "Professional Experience",
     items: [
       {
         period: "2024-2025",
-        title: "General Manager & Developer",
-        company: "Savor Fast Food",
-        bullets: [
-          "Led general management and daily restaurant operations.",
-          "Built ordering system; reported 50% rise in net profit.",
-        ],
-      },
-      {
-        period: "2024-2025",
         title: "Head of IT & Instructor",
         company: "Future Scholars Academy",
         bullets: [
-          "Led the computer department; taught CIT, Programming, AI.",
-          "Handled design and media: banners, posters, video.",
+          "Handled general design and media: banners, posters, video.",
+          "Led the computer department and taught IT subjects.",
+        ],
+      },
+      {
+        period: "2023-2024",
+        title: "Developer & General Designer",
+        company: "Bilal Dental Care",
+        bullets: [
+          "Created visual identities, banners, stickers and posters.",
+          "Photographed and filmed the centre's activities.",
         ],
       },
       {
@@ -73,8 +73,8 @@ export const cv: CvData = {
         title: "Administrative Manager & Developer",
         company: "Muslimy English Academy",
         bullets: [
-          "Organised and oversaw the centre's daily administration.",
-          "Produced banners, posters and media content.",
+          "Designed banners, stickers and posters for the academy.",
+          "Covered activities through photography and video.",
         ],
       },
     ],
